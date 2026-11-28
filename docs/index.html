@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local AI Video GPU Benchmark · Video Gallery (Nov 2026)</title>
+<meta name="description" content="Watch every clip from the Local AI Video GPU Benchmark: LTX-2.5 4K, MiniMax H3, Wan 2.2 and HunyuanVideo 1.5 on RTX PRO 6000, RTX 5090, RTX PRO 4500, RTX A6000 and RTX PRO 4000. Same prompts, minutes per clip, memory use.">
+<meta property="og:title" content="Local AI Video GPU Benchmark · Video Gallery">
+<meta property="og:description" content="52 AI video clips, 5 GPUs, 5 models. Same prompt, same seed, minutes per clip.">
+<meta property="og:image" content="https://roangws.github.io/local-ai-video-gpu-benchmark/hero.png">
+<link rel="canonical" href="https://roangws.github.io/local-ai-video-gpu-benchmark/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F2EA;--card:#FFFDF8;--ink:#141414;--muted:#6B6760;--teal:#4FD1C5;--teal-d:#1F9E94;--blue:#8FD8F2;--line:#E6DFD2}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1E1D1A;--ink:#F3EEE5;--muted:#A8A196;--line:#2F2D29;--teal-d:#4FD1C5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--teal-d)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{position:relative;overflow:hidden;padding:56px 0 32px}
+header:before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:var(--teal);opacity:.35}
+header:after{content:"";position:absolute;right:220px;top:40px;width:28px;height:28px;border-radius:50%;background:var(--blue)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(34px,6vw,64px);line-height:1;margin:0 0 16px;position:relative}
+.lede{max-width:760px;color:var(--muted);font-size:18px;position:relative}
+.rule{width:56px;height:4px;background:var(--teal);margin:20px 0 8px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;position:relative}
+h2{font-family:"Archivo Black",sans-serif;font-size:28px;margin:48px 0 12px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips span{font-size:13px;color:var(--muted);margin-right:4px}
+button.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 14px Inter,sans-serif;cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.pick{outline:3px solid var(--teal)}
+.card video{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:contain}
+.card.v video{aspect-ratio:9/16;max-height:560px}
+.meta{padding:12px 14px}
+.meta b{display:block}
+.meta .s{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--teal);color:#0b2b28;margin-right:6px}
+.tag.alt{background:var(--blue)}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:200px 1fr;gap:16px;margin-top:12px}
+.prompt img{width:100%;border-radius:10px}
+.prompt p{margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:640px){.prompt{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+img.chart{width:100%;border-radius:14px;border:1px solid var(--line);margin:12px 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:16px}
+@media (max-width:640px){.charts{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.fail{color:#C0392B;font-weight:700}
+footer{margin:56px 0 32px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Local AI Video<br>GPU Benchmark</h1>
+  <p class="lede">Every clip from my November 2026 test, playing right here. Five GPUs, five open video models, the same prompts and seeds. The GPU changes the wait, not the video. I bought the RTX PRO 4500 (teal outline).</p>
+  <div class="rule"></div>
+  <div class="links">
+    <a href="https://github.com/roangws/local-ai-video-gpu-benchmark">GitHub repo (data, prompts, scripts)</a>
+    <a href="https://roanweigert.com/">Full write-up on roanweigert.com</a>
+    <a href="#results">All results table</a>
+  </div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="chips" id="fTest"><span>Test</span></div>
+  <div class="chips" id="fModel" style="margin-top:6px"><span>Model</span></div>
+  <div class="chips" id="fGpu" style="margin-top:6px"><span>GPU</span></div>
+</div></div>
+
+<main class="wrap">
+  <div id="promptBox"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2>Charts</h2>
+  <div class="charts">
+    <img class="chart" src="charts/01-ltx4k-minutes.png" alt="Bar chart: minutes for one LTX-2.5 4K 5-second clip. B200 4.5 to 5.9, RTX PRO 6000 8.3, RTX 5090 16.6, RTX PRO 4500 25.7, RTX A6000 31.3, RTX PRO 4000 out of memory." loading="lazy">
+    <img class="chart" src="charts/02-speed-all-models.png" alt="Small multiples: minutes per clip for LTX-2.5 4K, MiniMax H3 768p and 2K, Wan 2.2 720p and HunyuanVideo 1.5 1080p on each GPU." loading="lazy">
+    <img class="chart" src="charts/03-price-vs-capacity.png" alt="Purchase price per 4K clip per 8-hour day: RTX PRO 4500 $217, RTX 5090 $232, RTX PRO 6000 $268, RTX A6000 $407." loading="lazy">
+    <img class="chart" src="charts/04-scaling-configs.png" alt="Scatter: GPU cost vs 4K clips per 8 hours for 1 to 4 RTX PRO 4500, 1 to 2 RTX 5090 and 1 RTX PRO 6000." loading="lazy">
+    <img class="chart" src="charts/05-break-even.png" alt="Line chart: renting vs buying an RTX PRO 4500. Break-even near 13,830 4K clips, about 247 days running 24/7." loading="lazy">
+    <img class="chart" src="charts/06-memory-fit.png" alt="Matrix: which models and lengths fit on 24, 32, 48 and 96 GB GPUs." loading="lazy">
+    <img class="chart" src="charts/07-gpu-size-power.png" alt="Card length to scale and board power: RTX PRO 6000 600 W, RTX 5090 575 W, RTX A6000 300 W, RTX PRO 4500 200 W, RTX PRO 4000 145 W." loading="lazy">
+    <img class="chart" src="charts/08-cost-per-clip.png" alt="Cost of one 4K clip: rent about $0.31 to $0.39 on every card, electricity when you own it $0.025 to $0.048." loading="lazy">
+  </div>
+
+  <h2 id="results">All results</h2>
+  <p class="s" style="color:var(--muted)">Full wall time per clip, including model load. One run each. Failed runs stay in the table.</p>
+  <div class="tbl"><table id="tbl"><thead><tr><th>Test</th><th>GPU</th><th>Model / settings</th><th>Status</th><th>Minutes</th><th>GPU mem (GiB)</th><th>RAM (GiB)</th><th>Output</th></tr></thead><tbody></tbody></table></div>
+</main>
+
+<footer class="wrap">Roan Weigert · roanweigert.com · Code MIT, data and videos CC BY 4.0. Each video model has its own license; check it before you reuse a clip.</footer>
+
+<script>
+const PROMPTS = {
+  rogerio: {title:"Rogério · image to video (EN 16:9 and PT 9:16)", img:"rogerio_first-16x9.png", file:"rogerio_en_16x9.txt"},
+  sf: {title:"San Francisco night · text to video", img:null, file:"sf_night_t2v.txt"}
+};
+const MODEL = {ltx:"LTX-2.5", h3_2k:"MiniMax H3 2K", h3_768:"MiniMax H3 768p", wan:"Wan 2.2", hunyuan:"HunyuanVideo 1.5"};
+const PICKS = new Set(["rogerio_pro4500_3d7297"]);
+const GPU_ORDER = ["RTX PRO 6000","RTX 5090","RTX PRO 4500","RTX A6000","RTX PRO 4000"];
+const short = g => GPU_ORDER.find(x => g.startsWith(x)) || g;
+const RAW = "https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/";
+let clips=[], results=[], promptText={};
+const state={test:"rogerio", model:"all", gpu:"all"};
+
+function chips(id, key, opts){
+  const el=document.getElementById(id); el.querySelectorAll("button").forEach(b=>b.remove());
+  opts.forEach(([v,label])=>{const b=document.createElement("button");b.className="chip";b.textContent=label;
+    b.setAttribute("aria-pressed", String(state[key]===v));
+    b.onclick=()=>{state[key]=v; if(key==="test"){state.model="all";} render();}; el.appendChild(b);});
+}
+function minutesFor(c){
+  const r=results.find(r=>r.test===c.test && r.gpu===c.gpu && r.settings===c.settings && r.ok);
+  return r ? r.minutes : null;
+}
+function render(){
+  chips("fTest","test",[["rogerio","Rogério (image to video)"],["sf","SF night (text to video)"]]);
+  const inTest=clips.filter(c=>c.test===state.test);
+  const models=[...new Set(inTest.map(c=>c.model))];
+  chips("fModel","model",[["all","All"],...models.map(m=>[m,MODEL[m]||m])]);
+  chips("fGpu","gpu",[["all","All"],...GPU_ORDER.filter(g=>inTest.some(c=>c.gpu.startsWith(g))).map(g=>[g,g])]);
+  const p=PROMPTS[state.test], pb=document.getElementById("promptBox");
+  pb.innerHTML=""; const box=document.createElement("div"); box.className="prompt";
+  if(p.img){const im=document.createElement("img"); im.src=RAW+"prompts/"+p.img; im.alt="First frame used for the image-to-video test"; box.appendChild(im);}
+  const t=document.createElement("div"); const h=document.createElement("b"); h.textContent=p.title;
+  const para=document.createElement("p"); para.textContent=promptText[state.test]||"Loading prompt…";
+  t.append(h,para); box.appendChild(t); if(!p.img) box.style.gridTemplateColumns="1fr"; pb.appendChild(box);
+  const list=inTest.filter(c=>(state.model==="all"||c.model===state.model)&&(state.gpu==="all"||c.gpu.startsWith(state.gpu)))
+    .sort((a,b)=>a.model.localeCompare(b.model)||GPU_ORDER.indexOf(short(a.gpu))-GPU_ORDER.indexOf(short(b.gpu)));
+  const grid=document.getElementById("grid"); grid.innerHTML="";
+  list.forEach(c=>{
+    const card=document.createElement("article"); card.className="card"+(c.height>c.width?" v":"")+(PICKS.has(c.id)?" pick":"");
+    const v=document.createElement("video"); v.controls=true; v.preload="none"; v.playsInline=true; v.muted=!c.audio; v.loop=true;
+    v.poster=c.poster; v.src=c.video;
+    const m=document.createElement("div"); m.className="meta";
+    const b=document.createElement("b"); b.textContent=short(c.gpu)+(c.gpu.includes("4500")?" ★ the card I bought":"");
+    const s=document.createElement("div"); s.className="s"; s.textContent=c.settings;
+    const tags=document.createElement("div"); const mins=minutesFor(c);
+    if(mins){const t1=document.createElement("span"); t1.className="tag"; t1.textContent=mins+" min"; tags.appendChild(t1);}
+    const t2=document.createElement("span"); t2.className="tag alt"; t2.textContent=c.width+"×"+c.height+" source"+(c.audio?" · sound":""); tags.appendChild(t2);
+    m.append(b,s,tags); card.append(v,m); grid.appendChild(card);
+  });
+}
+function table(){
+  const tb=document.querySelector("#tbl tbody");
+  results.forEach(r=>{const tr=document.createElement("tr");
+    [r.test==="sf"?"SF night":"Rogério", r.gpu, r.settings, r.ok?"ok":"failed", r.minutes, r.vram, r.ram, r.video||""].forEach((v,i)=>{
+      const td=document.createElement("td"); td.textContent=v; if(i>=4&&i<=6) td.className="n"; if(i===3&&!r.ok) td.className="fail"; tr.appendChild(td);});
+    tb.appendChild(tr);});
+}
+Promise.all([fetch("clips.json").then(r=>r.json()), fetch(RAW+"data/results.json").then(r=>r.json()).catch(()=>[]),
+  ...Object.entries(PROMPTS).map(([k,p])=>fetch(RAW+"prompts/"+p.file).then(r=>r.text()).then(t=>promptText[k]=t.trim()).catch(()=>{}))])
+.then(([c,r])=>{clips=c; results=r; render(); table();});
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+test,gpu,settings,status,minutes,gpu_mem_gib,ram_gib,video,sound
+rogerio,RTX 5090 32GB,HunyuanVideo 1.5 1080p SR 5s EN 16x9,ok,84.5,31.81,59.59,1904x1072 5.0s,no
+rogerio,RTX 5090 32GB,HunyuanVideo 1.5 1080p SR 5s PT 9x16,ok,84.7,31.81,59.8,1072x1904 5.0s,no
+rogerio,RTX 5090 32GB,LTX-2.5 best quality 4K 5s EN 16x9,ok,16.1,31.64,72.86,3840x2176 5.0s,yes
+rogerio,RTX 5090 32GB,LTX-2.5 best quality 4K 5s PT 9x16,ok,16.1,31.51,80.88,2176x3840 5.0s,yes
+rogerio,RTX 5090 32GB,MiniMax H3 2K (community) EN 16x9,ok,35.5,31.84,87.13,2560x1440 8.0s,yes
+rogerio,RTX 5090 32GB,MiniMax H3 2K (community) PT 9x16,ok,35.2,31.81,87.21,1440x2560 8.0s,yes
+rogerio,RTX 5090 32GB,MiniMax H3 768p EN 16x9,ok,14.7,31.59,77.29,1344x768 8.0s,yes
+rogerio,RTX 5090 32GB,MiniMax H3 768p 15 s EN 16x9 (long-clip test),ok,37.9,31.84,85.32,1344x768 15 s,yes
+rogerio,RTX 5090 32GB,MiniMax H3 768p PT 9x16,ok,14.2,31.84,77.39,768x1344 8.0s,yes
+rogerio,RTX 5090 32GB,OPT Rogerio EN 16x9 LTX-2.5 best quality 4K 8s (low-memory 4K mode),failed,4.1,17.12,39.21,,no
+rogerio,RTX 5090 32GB,OPT Rogerio EN 16x9 LTX-2.5 best quality 4K 8s (low-memory 4K mode),ok,19.4,29.89,91.02,3840x2176 8.0s,yes
+rogerio,RTX 5090 32GB,Wan 2.2 A14B 720p 5s EN 16x9,ok,45.9,28.62,84.77,1280x720 5.1s,no
+rogerio,RTX 5090 32GB,Wan 2.2 A14B 720p 5s PT 9x16,ok,45.8,31.59,71.83,720x1280 5.1s,no
+rogerio,RTX A6000 48GB,LTX-2.5 best quality 4K 8s EN 16x9,ok,62.8,47.68,39.89,3840x2176 8.0s,yes
+rogerio,RTX A6000 48GB,LTX-2.5 best quality 4K 8s PT 9x16,ok,62.2,47.68,39.38,2176x3840 8.0s,yes
+rogerio,RTX A6000 48GB,MiniMax H3 768p EN 16x9,ok,25.1,47.75,61.34,1344x768 8.0s,yes
+rogerio,RTX A6000 48GB,MiniMax H3 768p PT 9x16,ok,24.6,47.73,60.9,768x1344 8.0s,yes
+rogerio,RTX PRO 4500 32GB,LTX-2.5 best quality 4K 5s EN 16x9,ok,25.4,31.36,57.42,3840x2176 5.0s,yes
+rogerio,RTX PRO 4500 32GB,LTX-2.5 best quality 4K 5s PT 9x16,ok,25.6,31.46,49.0,2176x3840 5.0s,yes
+rogerio,RTX PRO 4500 32GB,MiniMax H3 2K (community) EN 16x9,ok,47.6,31.84,56.86,2560x1440 8.0s,yes
+rogerio,RTX PRO 4500 32GB,MiniMax H3 768p EN 16x9,ok,19.7,31.85,56.54,1344x768 8.0s,yes
+rogerio,RTX PRO 4500 32GB,MiniMax H3 768p PT 9x16,ok,19.3,31.73,56.64,768x1344 8.0s,yes
+rogerio,RTX PRO 4500 32GB,Wan 2.2 A14B 720p 5s EN 16x9,ok,68.3,28.34,54.85,1280x720 5.1s,no
+rogerio,RTX PRO 6000 96GB (Server Ed.),HunyuanVideo 1.5 1080p SR 5s EN 16x9,ok,42.4,90.58,60.97,1904x1072 5.0s,no
+rogerio,RTX PRO 6000 96GB (Server Ed.),HunyuanVideo 1.5 1080p SR 5s PT 9x16,ok,42.4,90.58,60.9,1072x1904 5.0s,no
+rogerio,RTX PRO 6000 96GB (Server Ed.),LTX-2.5 best quality 4K 8s EN 16x9,ok,15.9,87.36,11.71,3840x2176 8.0s,yes
+rogerio,RTX PRO 6000 96GB (Server Ed.),LTX-2.5 best quality 4K 8s PT 9x16,ok,16.0,87.36,12.08,2176x3840 8.0s,yes
+rogerio,RTX PRO 6000 96GB (Server Ed.),MiniMax H3 2K (community) EN 16x9,ok,19.2,94.85,84.02,2560x1440 8.0s,yes
+rogerio,RTX PRO 6000 96GB (Server Ed.),MiniMax H3 2K (community) PT 9x16,ok,19.3,94.85,83.26,1440x2560 8.0s,yes
+rogerio,RTX PRO 6000 96GB (Server Ed.),MiniMax H3 768p EN 16x9,ok,7.8,72.01,77.95,1344x768 8.0s,yes
+rogerio,RTX PRO 6000 96GB (Server Ed.),MiniMax H3 768p PT 9x16,ok,7.7,76.77,78.22,768x1344 8.0s,yes
+rogerio,RTX PRO 6000 96GB (Server Ed.),Wan 2.2 A14B 720p 5s EN 16x9,ok,24.5,80.85,73.76,1280x720 5.1s,no
+rogerio,RTX PRO 6000 96GB (Server Ed.),Wan 2.2 A14B 720p 5s PT 9x16,ok,24.4,80.51,73.69,720x1280 5.1s,no
+sf,RTX 5090 32GB,LTX-2.5 best quality 4K 20s,ok,13.3,31.79,74.2,1920x1088 20.0s,yes
+sf,RTX 5090 32GB,LTX-2.5 best quality 4K 5s,ok,16.6,31.73,37.03,3840x2176 5.0s,yes
+sf,RTX 5090 32GB,LTX-2.5 best quality 4K 5s 48fps,failed,35.3,31.73,37.75,,no
+sf,RTX 5090 32GB,LTX-2.5 standard 4K 30s,ok,18.3,22.87,44.99,1920x1088 30.0s,yes
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 10s (low-memory 4K mode),failed,7.0,27.26,106.37,,no
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 10s (low-memory 4K mode),failed,13.8,20.15,91.12,,no
+sf,RTX 5090 32GB,"OPT LTX-2.5 best quality 4K 10s (low-memory 4K mode, conv VAE)",ok,14.3,20.15,48.38,3840x2176 10.0s,yes
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s (FP8),ok,18.6,31.44,76.13,3840x2176 5.0s,yes
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s (FP8),ok,24.3,31.71,95.36,3840x2176 5.0s,yes
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s (NVFP4),failed,0.2,0.49,11.97,,no
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s (NVFP4),failed,0.2,0.49,44.7,,no
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s (NVFP4),failed,1.8,31.73,57.04,,no
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s (NVFP4),ok,19.4,31.82,70.15,3840x2176 5.0s,yes
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s 48fps (conv VAE),failed,5.0,31.67,107.57,,no
+sf,RTX 5090 32GB,OPT LTX-2.5 best quality 4K 5s 48fps (conv VAE),ok,35.2,31.79,90.82,3840x2176 5.0s,yes
+sf,RTX A6000 48GB,LTX-2.5 best quality 4K 10s,failed,13.4,46.88,39.86,,no
+sf,RTX A6000 48GB,LTX-2.5 best quality 4K 5s,ok,31.3,36.72,39.9,3840x2176 5.0s,yes
+sf,RTX A6000 48GB,LTX-2.5 best quality 4K 5s 48fps,ok,86.5,41.58,39.72,3840x2176 5.0s,yes
+sf,RTX A6000 48GB,LTX-2.5 standard 4K 10s,ok,52.8,44.75,39.57,3840x2176 10.0s,yes
+sf,RTX A6000 48GB,MiniMax H3 2K (community),ok,18.6,47.97,61.46,2560x1440 5.2s,yes
+sf,RTX A6000 48GB,MiniMax H3 768p,ok,12.0,47.74,60.5,1344x768 5.2s,yes
+sf,RTX PRO 4000 24GB,LTX-2.5 best quality 4K 10s,failed,12.7,20.73,9.84,,no
+sf,RTX PRO 4000 24GB,LTX-2.5 best quality 4K 5s,failed,4.6,13.05,9.29,,no
+sf,RTX PRO 4000 24GB,LTX-2.5 best quality 4K 5s,failed,5.4,23.66,6.54,,no
+sf,RTX PRO 4000 24GB,LTX-2.5 best quality 4K 5s 48fps,failed,5.3,23.74,8.94,,no
+sf,RTX PRO 4000 24GB,LTX-2.5 standard 4K 10s,failed,0.4,8.71,7.79,,no
+sf,RTX PRO 4000 24GB,MiniMax H3 compressed 2K (community),ok,18.3,23.88,28.16,2560x1440 5.2s,yes
+sf,RTX PRO 4000 24GB,MiniMax H3 compressed 768p,ok,10.8,23.64,28.03,1344x768 5.2s,yes
+sf,RTX PRO 4000 24GB,MiniMax H3 compressed 768p,ok,18.3,23.88,28.16,1344x768 5.2s,yes
+sf,RTX PRO 4500 32GB,LTX-2.5 best quality 4K 5s,ok,25.7,31.84,39.3,3840x2176 5.0s,yes
+sf,RTX PRO 4500 32GB,LTX-2.5 best quality 4K 5s 48fps,failed,51.7,31.84,43.36,,no
+sf,RTX PRO 6000 96GB (Server Ed.),LTX-2.5 best quality 4K 10s,ok,25.8,94.7,11.63,3840x2176 10.0s,yes
+sf,RTX PRO 6000 96GB (Server Ed.),LTX-2.5 best quality 4K 5s,ok,8.3,72.77,11.19,3840x2176 5.0s,yes
+sf,RTX PRO 6000 96GB (Server Ed.),LTX-2.5 best quality 4K 5s 48fps,ok,22.7,72.77,11.98,3840x2176 5.0s,yes
+sf,RTX PRO 6000 96GB (Server Ed.),LTX-2.5 standard 4K 10s,ok,13.6,78.38,11.81,3840x2176 10.0s,yes
+sf,RTX PRO 6000 96GB (Server Ed.),MiniMax H3 2K (community),ok,5.8,95.34,83.91,2560x1440 5.2s,yes
+sf,RTX PRO 6000 96GB (Server Ed.),MiniMax H3 768p,ok,4.5,95.36,84.65,1344x768 5.2s,yes

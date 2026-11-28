@@ -1,0 +1,7 @@
+gpu,vram,board_power_w,form_factor,purchase_usd,rent_usd_per_h,ltx4k_5s_min,clips_per_8h,rent_cost_per_clip,electricity_per_clip_gpu_only,breakeven_clips_vs_rent,breakeven_days_24x7,breakeven_days_8h,note
+NVIDIA B200,180 GB HBM3e,~1000 (server module),SXM module in an 8-GPU server,,,5.2,92,,,,,,"Speed reference only: separate app, other prompts, 4.5-5.9 min"
+RTX PRO 6000 Blackwell,96 GB GDDR7,600,"5.4"" x 12.0"" dual slot",15249.0,2.34,8.3,57,0.324,0.025,51000,295,895,
+RTX 5090,32 GB GDDR7,575,"304 mm x 137 mm, 2 slot (Founders Ed.)",6499.99,1.39,16.6,28,0.385,0.048,19288,224,689,
+RTX PRO 4500 Blackwell,32 GB GDDR7,200,"4.4"" x 10.5"" dual slot",3899.99,0.72,25.7,18,0.308,0.026,13830,247,768,
+RTX A6000,48 GB GDDR6,300,"4.4"" x 10.5"" dual slot",6099.0,0.68,31.3,15,0.355,0.047,19802,430,1320,
+RTX PRO 4000 Blackwell,24 GB GDDR7,145,"4.4"" x 9.5"" single slot",2199.99,0.57,,,,,,,,LTX-2.5 4K failed: out of GPU memory

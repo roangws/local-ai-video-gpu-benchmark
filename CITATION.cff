@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite them."
+title: "Local AI Video GPU Benchmark (Nov 2026 edition)"
+authors:
+  - family-names: Weigert
+    given-names: Roan
+version: "2026.11"
+date-released: 2026-11-28
+url: "https://github.com/roangws/local-ai-video-gpu-benchmark"
+license: CC-BY-4.0
+keywords: [ai video, gpu benchmark, local inference, ltx-2.5, minimax h3, wan 2.2, hunyuanvideo, rtx pro 4500, rtx 5090, rtx pro 6000]

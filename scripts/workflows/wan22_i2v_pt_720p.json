@@ -1,0 +1,184 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_high_noise_14B_fp16.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "wan2.2_i2v_low_noise_14B_fp16.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "3": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "umt5_xxl_fp16.safetensors",
+   "type": "wan",
+   "device": "default"
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "wan_2.1_vae.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "first-9x16.png"
+  }
+ },
+ "6": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Vertical 9:16 cinematic drama, premium animated feature look with live-action materials and light, shallow depth of field, fine film grain. ROGÉRIO, a charming cold man of 48 whose head IS a dark-green AVOCADO with pebbled rind, dark eyebrows, avocado-green skin on neck and hands, white dress shirt with rolled sleeves, steel watch on his left wrist, one small crossed bandage on his left temple, sits in a dark leather armchair in a penthouse living room at NIGHT; behind him a glass wall with city lights and a lit tower with a crane, out of focus. Locked medium close-up of him alone. One continuous take with NO cut. CAMERA MOVE: a very slow, smooth dolly push-in toward his face during the whole clip, from waist-up at the start to chest-up at the end; no shake, no zoom jump. His eyes stay on the person at frame-left; he never looks at the camera. 0-1s: he sits back, small half-smile, mouth closed. 1-4s: he says, calm and reasonable, one single time, in clear Brazilian Portuguese, a low calm male voice: \"Ele escorregou. Eu nunca encostei nele.\" 4-8s: mouth closed, the half-smile stays one second too long, then leaves his face; he is cold and still. Audio: quiet high-rise room tone, faint city hum, no music, no narrator. No text, no subtitles.",
+   "clip": [
+    "3",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+   "clip": [
+    "3",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "WanImageToVideo",
+  "inputs": {
+   "positive": [
+    "6",
+    0
+   ],
+   "negative": [
+    "7",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ],
+   "width": 720,
+   "height": 1280,
+   "length": 81,
+   "batch_size": 1,
+   "start_image": [
+    "5",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "10": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "shift": 5.0
+  }
+ },
+ "11": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "9",
+    0
+   ],
+   "add_noise": "enable",
+   "noise_seed": 42,
+   "steps": 40,
+   "cfg": 3.5,
+   "sampler_name": "uni_pc_bh2",
+   "scheduler": "simple",
+   "positive": [
+    "8",
+    0
+   ],
+   "negative": [
+    "8",
+    1
+   ],
+   "latent_image": [
+    "8",
+    2
+   ],
+   "start_at_step": 0,
+   "end_at_step": 15,
+   "return_with_leftover_noise": "enable"
+  }
+ },
+ "12": {
+  "class_type": "KSamplerAdvanced",
+  "inputs": {
+   "model": [
+    "10",
+    0
+   ],
+   "add_noise": "disable",
+   "noise_seed": 42,
+   "steps": 40,
+   "cfg": 3.5,
+   "sampler_name": "uni_pc_bh2",
+   "scheduler": "simple",
+   "positive": [
+    "8",
+    0
+   ],
+   "negative": [
+    "8",
+    1
+   ],
+   "latent_image": [
+    "11",
+    0
+   ],
+   "start_at_step": 15,
+   "end_at_step": 10000,
+   "return_with_leftover_noise": "disable"
+  }
+ },
+ "13": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "12",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "13",
+    0
+   ],
+   "filename_prefix": "wan22_i2v_pt/frame"
+  }
+ }
+}

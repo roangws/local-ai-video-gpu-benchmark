@@ -1,0 +1,6 @@
+scenario,pro6000,rtx5090,pro4500,a6000,pro4000,b200
+ltx_4k_5s,8.3,16.6,25.7,31.3,out of memory,"4.5-5.9 (separate setup, speed reference only)"
+h3_768p_8s,7.75,14.45,19.5,24.85,,
+h3_2k_8s,19.25,35.35,47.6,,,
+wan22_720p_5s,24.45,45.85,68.3,,,
+hunyuan15_1080p_5s,42.4,84.6,105.4,,,

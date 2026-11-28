@@ -1,0 +1,23 @@
+# Local AI Video GPU Benchmark (Nov 2026 edition)
+
+> Measured minutes per clip, GPU memory, system RAM and cost for open AI video models (LTX-2.5 4K, MiniMax H3 768p/2K, Wan 2.2 A14B 720p, HunyuanVideo 1.5 1080p) on RTX PRO 6000 Blackwell 96 GB, RTX 5090 32 GB, RTX PRO 4500 Blackwell 32 GB, RTX A6000 48 GB and RTX PRO 4000 Blackwell 24 GB, plus a B200 speed reference. Author: Roan Weigert. Tested Nov 27-28, 2026.
+
+Key facts:
+- LTX-2.5 4K 5 s clip, minutes: B200 4.5-5.9 (separate setup), RTX PRO 6000 8.3, RTX 5090 16.6, RTX PRO 4500 25.7, RTX A6000 31.3, RTX PRO 4000 out of memory.
+- Same model, seed and settings give practically the same video on every GPU; the GPU changes only the time.
+- Rent cost per 4K clip is $0.31-0.39 on every card (Nov 2026 prices).
+- Purchase price per 4K clip per 8-hour day: RTX PRO 4500 $217, RTX 5090 $232, RTX PRO 6000 $268, RTX A6000 $407.
+- MiniMax H3 full model needs 112-115 GB system RAM; 24 GB VRAM cannot run LTX-2.5 4K.
+
+## Data
+- [All runs (CSV)](https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/data/results.csv): test, gpu, settings, status, minutes, gpu_mem_gib, ram_gib, video, sound
+- [Speed summary (JSON)](https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/data/speed_summary.json)
+- [Economics: prices, cost per clip, break-even (JSON)](https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/data/economics.json)
+- [GPU specs and prices (CSV)](https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/data/gpus.csv)
+- [Memory fit matrix (CSV)](https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/data/memory_fit.csv)
+
+## Pages
+- [README](https://github.com/roangws/local-ai-video-gpu-benchmark#readme)
+- [Video gallery](https://roangws.github.io/local-ai-video-gpu-benchmark/)
+- [Hardware build](https://github.com/roangws/local-ai-video-gpu-benchmark/blob/main/HARDWARE.md)
+- [Prompts](https://github.com/roangws/local-ai-video-gpu-benchmark/tree/main/prompts)

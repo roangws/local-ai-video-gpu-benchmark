@@ -1,0 +1,34 @@
+{
+ "unit": "minutes per clip, full wall time incl. model load",
+ "values": {
+  "ltx_4k_5s": {
+   "pro6000": 8.3,
+   "rtx5090": 16.6,
+   "pro4500": 25.7,
+   "a6000": 31.3,
+   "pro4000": "out of memory",
+   "b200": "4.5-5.9 (separate setup, speed reference only)"
+  },
+  "h3_768p_8s": {
+   "pro6000": 7.75,
+   "rtx5090": 14.45,
+   "pro4500": 19.5,
+   "a6000": 24.85
+  },
+  "h3_2k_8s": {
+   "pro6000": 19.25,
+   "rtx5090": 35.35,
+   "pro4500": 47.6
+  },
+  "wan22_720p_5s": {
+   "pro6000": 24.45,
+   "rtx5090": 45.85,
+   "pro4500": 68.3
+  },
+  "hunyuan15_1080p_5s": {
+   "pro6000": 42.4,
+   "rtx5090": 84.6,
+   "pro4500": 105.4
+  }
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_bf16.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_bf16.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "2",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ],
+   "prompt": "A photorealistic cinematic tracking shot of a person walking through downtown San Francisco at night after rainfall. Natural human movement, realistic facial features, detailed clothing, physically accurate reflections, atmospheric lighting, shallow depth of field, and smooth professional camera movement. High-end cinema production quality, realistic textures, and strong temporal consistency.",
+   "width": 1344,
+   "height": 768,
+   "length": 124
+  }
+ },
+ "6": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  }
+ },
+ "7": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "8": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1.0
+  }
+ },
+ "9": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "conditioning": [
+    "5",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "6",
+    0
+   ],
+   "guider": [
+    "9",
+    0
+   ],
+   "sampler": [
+    "7",
+    0
+   ],
+   "sigmas": [
+    "8",
+    0
+   ],
+   "latent_image": [
+    "5",
+    1
+   ]
+  }
+ },
+ "11": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "10",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "10",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "11",
+    0
+   ],
+   "filename_prefix": "h3_768p/frame"
+  }
+ },
+ "14": {
+  "class_type": "SaveAudioAdvanced",
+  "inputs": {
+   "audio": [
+    "12",
+    0
+   ],
+   "filename_prefix": "h3_768p/audio",
+   "format": "flac"
+  }
+ },
+ "15": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "11",
+    0
+   ],
+   "fps": 24.0,
+   "audio": [
+    "12",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "15",
+    0
+   ],
+   "filename_prefix": "h3_768p/video",
+   "format": "auto",
+   "format.codec": "auto"
+  }
+ },
+ "20": {
+  "class_type": "LatentUpscaleModelLoader",
+  "inputs": {
+   "model_name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors"
+  }
+ },
+ "21": {
+  "class_type": "MiniMaxH3LatentUpscaleWithModel",
+  "inputs": {
+   "model": [
+    "20",
+    0
+   ],
+   "samples": [
+    "10",
+    0
+   ],
+   "width": 2560,
+   "height": 1440
+  }
+ },
+ "22": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "minimax_h3_open_regenerate_2k_refiner_rank_384_bf16.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "23": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "22",
+    0
+   ],
+   "lora_name": "minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "24": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "23",
+    0
+   ],
+   "lora_name": "minimax_h3_lms_v1.0_r64.safetensors",
+   "strength_model": 1.0
+  }
+ },
+ "25": {
+  "class_type": "ManualSigmas",
+  "inputs": {
+   "sigmas": "0.909375, 0.8571428571428571, 0.6666666666666666, 0.0"
+  }
+ },
+ "26": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "27": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "24",
+    0
+   ],
+   "conditioning": [
+    "5",
+    0
+   ]
+  }
+ },
+ "28": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  }
+ },
+ "29": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "28",
+    0
+   ],
+   "guider": [
+    "27",
+    0
+   ],
+   "sampler": [
+    "26",
+    0
+   ],
+   "sigmas": [
+    "25",
+    0
+   ],
+   "latent_image": [
+    "21",
+    0
+   ]
+  }
+ },
+ "30": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "29",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "31": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "30",
+    0
+   ],
+   "filename_prefix": "h3_2k/frame"
+  }
+ },
+ "32": {
+  "class_type": "SaveAudioAdvanced",
+  "inputs": {
+   "audio": [
+    "12",
+    0
+   ],
+   "filename_prefix": "h3_2k/audio",
+   "format": "flac"
+  }
+ },
+ "33": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "30",
+    0
+   ],
+   "fps": 24.0,
+   "audio": [
+    "12",
+    0
+   ]
+  }
+ },
+ "34": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "33",
+    0
+   ],
+   "filename_prefix": "h3_2k/video",
+   "format": "auto",
+   "format.codec": "auto"
+  }
+ }
+}

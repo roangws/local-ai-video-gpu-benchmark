@@ -1,0 +1,146 @@
+{
+ "assumptions": {
+  "electricity_usd_per_kwh": 0.3,
+  "electricity": "GPU board power only, upper bound for the GPU, rest of PC not included",
+  "rent": "cloud GPU rent per hour paid in Nov 2026",
+  "purchase": "new-card street prices checked 2026-11-28",
+  "clips": "LTX-2.5 best quality, 4K (3840x2176), 5 s, with sound, one clip at a time, includes model load",
+  "multi_gpu": "estimate: independent workers, one clip per GPU, no tensor parallel"
+ },
+ "gpus": [
+  {
+   "key": "b200",
+   "gpu": "NVIDIA B200",
+   "vram": "180 GB HBM3e",
+   "board_power_w": "~1000 (server module)",
+   "form_factor": "SXM module in an 8-GPU server",
+   "purchase_usd": null,
+   "rent_usd_per_h": null,
+   "ltx4k_5s_min": 5.2,
+   "clips_per_8h": 92,
+   "clips_per_24h": 276,
+   "note": "Speed reference only: separate app, other prompts, 4.5-5.9 min"
+  },
+  {
+   "key": "pro6000",
+   "gpu": "RTX PRO 6000 Blackwell",
+   "vram": "96 GB GDDR7",
+   "board_power_w": 600,
+   "form_factor": "5.4\" x 12.0\" dual slot",
+   "purchase_usd": 15249.0,
+   "rent_usd_per_h": 2.34,
+   "ltx4k_5s_min": 8.3,
+   "clips_per_8h": 57,
+   "clips_per_24h": 173,
+   "rent_cost_per_clip": 0.324,
+   "electricity_per_clip_gpu_only": 0.025,
+   "breakeven_clips_vs_rent": 51000,
+   "breakeven_days_24x7": 295,
+   "breakeven_days_8h": 895,
+   "usd_per_daily8h_clip": 267.5
+  },
+  {
+   "key": "rtx5090",
+   "gpu": "RTX 5090",
+   "vram": "32 GB GDDR7",
+   "board_power_w": 575,
+   "form_factor": "304 mm x 137 mm, 2 slot (Founders Ed.)",
+   "purchase_usd": 6499.99,
+   "rent_usd_per_h": 1.39,
+   "ltx4k_5s_min": 16.6,
+   "clips_per_8h": 28,
+   "clips_per_24h": 86,
+   "rent_cost_per_clip": 0.385,
+   "electricity_per_clip_gpu_only": 0.048,
+   "breakeven_clips_vs_rent": 19288,
+   "breakeven_days_24x7": 224,
+   "breakeven_days_8h": 689,
+   "usd_per_daily8h_clip": 232.1
+  },
+  {
+   "key": "pro4500",
+   "gpu": "RTX PRO 4500 Blackwell",
+   "vram": "32 GB GDDR7",
+   "board_power_w": 200,
+   "form_factor": "4.4\" x 10.5\" dual slot",
+   "purchase_usd": 3899.99,
+   "rent_usd_per_h": 0.72,
+   "ltx4k_5s_min": 25.7,
+   "clips_per_8h": 18,
+   "clips_per_24h": 56,
+   "rent_cost_per_clip": 0.308,
+   "electricity_per_clip_gpu_only": 0.026,
+   "breakeven_clips_vs_rent": 13830,
+   "breakeven_days_24x7": 247,
+   "breakeven_days_8h": 768,
+   "usd_per_daily8h_clip": 216.7
+  },
+  {
+   "key": "a6000",
+   "gpu": "RTX A6000",
+   "vram": "48 GB GDDR6",
+   "board_power_w": 300,
+   "form_factor": "4.4\" x 10.5\" dual slot",
+   "purchase_usd": 6099.0,
+   "rent_usd_per_h": 0.68,
+   "ltx4k_5s_min": 31.3,
+   "clips_per_8h": 15,
+   "clips_per_24h": 46,
+   "rent_cost_per_clip": 0.355,
+   "electricity_per_clip_gpu_only": 0.047,
+   "breakeven_clips_vs_rent": 19802,
+   "breakeven_days_24x7": 430,
+   "breakeven_days_8h": 1320,
+   "usd_per_daily8h_clip": 406.6
+  },
+  {
+   "key": "pro4000",
+   "gpu": "RTX PRO 4000 Blackwell",
+   "vram": "24 GB GDDR7",
+   "board_power_w": 145,
+   "form_factor": "4.4\" x 9.5\" single slot",
+   "purchase_usd": 2199.99,
+   "rent_usd_per_h": 0.57,
+   "ltx4k_5s_min": null,
+   "note": "LTX-2.5 4K failed: out of GPU memory"
+  }
+ ],
+ "configs": [
+  {
+   "config": "1x RTX PRO 4500",
+   "gpu_usd": 3899.99,
+   "clips_per_8h": 18,
+   "usd_per_daily_clip": 216.7
+  },
+  {
+   "config": "1x RTX 5090",
+   "gpu_usd": 6499.99,
+   "clips_per_8h": 28,
+   "usd_per_daily_clip": 232.1
+  },
+  {
+   "config": "2x RTX PRO 4500",
+   "gpu_usd": 7799.98,
+   "clips_per_8h": 36,
+   "usd_per_daily_clip": 216.7
+  },
+  {
+   "config": "2x RTX 5090",
+   "gpu_usd": 12999.98,
+   "clips_per_8h": 56,
+   "usd_per_daily_clip": 232.1
+  },
+  {
+   "config": "1x RTX PRO 6000",
+   "gpu_usd": 15249.0,
+   "clips_per_8h": 57,
+   "usd_per_daily_clip": 267.5
+  },
+  {
+   "config": "4x RTX PRO 4500",
+   "gpu_usd": 15599.96,
+   "clips_per_8h": 72,
+   "usd_per_daily_clip": 216.7
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+gpu,ltx_4k_5s,ltx_4k_8s,ltx_4k_10s_plus,ltx_4k_48fps,h3_768p,h3_2k,wan22_720p,hunyuan_1080p
+RTX PRO 4000 24 GB,fails,fails,fails,fails,tricks: compressed model,tricks: compressed model,not tested,not tested
+RTX PRO 4500 / RTX 5090 32 GB,works,tricks: low-memory 4K mode,tricks: low-memory mode + conv VAE,tricks: conv VAE,works (up to 15 s),tricks: up to ~8 s,works (CPU offload),"works (CPU offload, tiled decode)"
+RTX A6000 48 GB,works,works,tricks: standard mode only,works,works,works,not tested,not tested
+RTX PRO 6000 96 GB,works,works,works,works,works,works,works,works

@@ -1,0 +1,435 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "hunyuanvideo1.5_720p_i2v_fp16.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "DualCLIPLoader",
+  "inputs": {
+   "clip_name1": "qwen_2.5_vl_7b.safetensors",
+   "clip_name2": "byt5_small_glyphxl_fp16.safetensors",
+   "type": "hunyuan_video_15",
+   "device": "default"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "hunyuanvideo15_vae_fp16.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "CLIPVisionLoader",
+  "inputs": {
+   "clip_name": "sigclip_vision_patch14_384.safetensors"
+  }
+ },
+ "5": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "first-9x16.png"
+  }
+ },
+ "6": {
+  "class_type": "CLIPVisionEncode",
+  "inputs": {
+   "clip_vision": [
+    "4",
+    0
+   ],
+   "image": [
+    "5",
+    0
+   ],
+   "crop": "center"
+  }
+ },
+ "7": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "Vertical 9:16 cinematic drama, premium animated feature look with live-action materials and light, shallow depth of field, fine film grain. ROGÉRIO, a charming cold man of 48 whose head IS a dark-green AVOCADO with pebbled rind, dark eyebrows, avocado-green skin on neck and hands, white dress shirt with rolled sleeves, steel watch on his left wrist, one small crossed bandage on his left temple, sits in a dark leather armchair in a penthouse living room at NIGHT; behind him a glass wall with city lights and a lit tower with a crane, out of focus. Locked medium close-up of him alone. One continuous take with NO cut. CAMERA MOVE: a very slow, smooth dolly push-in toward his face during the whole clip, from waist-up at the start to chest-up at the end; no shake, no zoom jump. His eyes stay on the person at frame-left; he never looks at the camera. 0-1s: he sits back, small half-smile, mouth closed. 1-4s: he says, calm and reasonable, one single time, in clear Brazilian Portuguese, a low calm male voice: \"Ele escorregou. Eu nunca encostei nele.\" 4-8s: mouth closed, the half-smile stays one second too long, then leaves his face; he is cold and still. Audio: quiet high-rise room tone, faint city hum, no music, no narrator. No text, no subtitles.",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "HunyuanVideo15ImageToVideo",
+  "inputs": {
+   "positive": [
+    "7",
+    0
+   ],
+   "negative": [
+    "8",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ],
+   "width": 720,
+   "height": 1280,
+   "length": 121,
+   "batch_size": 1,
+   "start_image": [
+    "5",
+    0
+   ],
+   "clip_vision_output": [
+    "6",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "shift": 7.0
+  }
+ },
+ "11": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "10",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 50,
+   "denoise": 1.0
+  }
+ },
+ "12": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "10",
+    0
+   ],
+   "positive": [
+    "9",
+    0
+   ],
+   "negative": [
+    "9",
+    1
+   ],
+   "cfg": 6.0
+  }
+ },
+ "13": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  }
+ },
+ "14": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "15": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "13",
+    0
+   ],
+   "guider": [
+    "12",
+    0
+   ],
+   "sampler": [
+    "14",
+    0
+   ],
+   "sigmas": [
+    "11",
+    0
+   ],
+   "latent_image": [
+    "9",
+    2
+   ]
+  }
+ },
+ "16": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "15",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "17": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "16",
+    0
+   ],
+   "filename_prefix": "hy15_i2v_pt_720p/frame"
+  }
+ },
+ "20": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "hunyuanvideo1.5_1080p_sr_distilled_fp16.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "21": {
+  "class_type": "LatentUpscaleModelLoader",
+  "inputs": {
+   "model_name": "hunyuanvideo15_latent_upsampler_1080p.safetensors"
+  }
+ },
+ "22": {
+  "class_type": "HunyuanVideo15LatentUpscaleWithModel",
+  "inputs": {
+   "model": [
+    "21",
+    0
+   ],
+   "samples": [
+    "15",
+    0
+   ],
+   "upscale_method": "bilinear",
+   "width": 1072,
+   "height": 1904,
+   "crop": "disabled"
+  }
+ },
+ "24": {
+  "class_type": "HunyuanVideo15SuperResolution",
+  "inputs": {
+   "positive": [
+    "7",
+    0
+   ],
+   "negative": [
+    "8",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ],
+   "start_image": [
+    "5",
+    0
+   ],
+   "clip_vision_output": [
+    "6",
+    0
+   ],
+   "latent": [
+    "22",
+    0
+   ],
+   "noise_augmentation": 0.7
+  }
+ },
+ "25": {
+  "class_type": "ModelSamplingSD3",
+  "inputs": {
+   "model": [
+    "20",
+    0
+   ],
+   "shift": 2.0
+  }
+ },
+ "26": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "25",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 8,
+   "denoise": 1.0
+  }
+ },
+ "27": {
+  "class_type": "SplitSigmas",
+  "inputs": {
+   "sigmas": [
+    "26",
+    0
+   ],
+   "step": 4
+  }
+ },
+ "28": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "25",
+    0
+   ],
+   "positive": [
+    "24",
+    0
+   ],
+   "negative": [
+    "24",
+    1
+   ],
+   "cfg": 1.0
+  }
+ },
+ "29": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 42
+  }
+ },
+ "30": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "29",
+    0
+   ],
+   "guider": [
+    "28",
+    0
+   ],
+   "sampler": [
+    "14",
+    0
+   ],
+   "sigmas": [
+    "27",
+    0
+   ],
+   "latent_image": [
+    "24",
+    2
+   ]
+  }
+ },
+ "31": {
+  "class_type": "HunyuanVideo15ImageToVideo",
+  "inputs": {
+   "positive": [
+    "7",
+    0
+   ],
+   "negative": [
+    "8",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ],
+   "width": 1072,
+   "height": 1904,
+   "length": 121,
+   "batch_size": 1,
+   "clip_vision_output": [
+    "6",
+    0
+   ]
+  }
+ },
+ "32": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "25",
+    0
+   ],
+   "positive": [
+    "31",
+    0
+   ],
+   "negative": [
+    "31",
+    1
+   ],
+   "cfg": 1.0
+  }
+ },
+ "33": {
+  "class_type": "DisableNoise",
+  "inputs": {}
+ },
+ "34": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "33",
+    0
+   ],
+   "guider": [
+    "32",
+    0
+   ],
+   "sampler": [
+    "14",
+    0
+   ],
+   "sigmas": [
+    "27",
+    1
+   ],
+   "latent_image": [
+    "30",
+    0
+   ]
+  }
+ },
+ "35": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "34",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "36": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "35",
+    0
+   ],
+   "filename_prefix": "hy15_i2v_pt_1080p/frame"
+  }
+ }
+}
