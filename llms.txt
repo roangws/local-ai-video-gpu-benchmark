@@ -5,9 +5,10 @@
 Key facts:
 - LTX-2.5 4K 5 s clip, minutes: B200 4.5-5.9 (separate setup), RTX PRO 6000 8.3, RTX 5090 16.6, RTX PRO 4500 25.7, RTX A6000 31.3, RTX PRO 4000 out of memory.
 - Same model, seed and settings give practically the same video on every GPU; the GPU changes only the time.
-- Rent cost per 4K clip is $0.31-0.39 on every card (Nov 2026 prices).
+- Rent cost per 4K clip is $0.31-0.39 on every card (RunPod, Nov 2026). B200 numbers come from Modal.
+- API list prices (GMI Cloud, Nov 28 2026): MiniMax H3 2K 8 s $1.04, 768p 8 s $0.64; Veo 3.1 Fast 4K 8 s $2.80; Veo 3.1 4K 8 s $4.80.
 - Purchase price per 4K clip per 8-hour day: RTX PRO 4500 $217, RTX 5090 $232, RTX PRO 6000 $268, RTX A6000 $407.
-- MiniMax H3 full model needs 112-115 GB system RAM; 24 GB VRAM cannot run LTX-2.5 4K.
+- MiniMax H3 full model needs 112-115 GB system RAM; 24 GB VRAM runs out of memory on LTX-2.5 4K.
 
 ## Data
 - [All runs (CSV)](https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/data/results.csv): test, gpu, settings, status, minutes, gpu_mem_gib, ram_gib, video, sound
@@ -17,6 +18,7 @@ Key facts:
 - [Memory fit matrix (CSV)](https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/data/memory_fit.csv)
 
 ## Pages
+- [Full write-up (blog)](https://roanweigert.com/2026/11/local-ai-video-gpu-benchmark-rtx-pro-4500-vs-rtx-5090/)
 - [README](https://github.com/roangws/local-ai-video-gpu-benchmark#readme)
 - [Video gallery](https://roangws.github.io/local-ai-video-gpu-benchmark/)
 - [Hardware build](https://github.com/roangws/local-ai-video-gpu-benchmark/blob/main/HARDWARE.md)

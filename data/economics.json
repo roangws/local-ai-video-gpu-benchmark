@@ -142,5 +142,71 @@
    "clips_per_8h": 72,
    "usd_per_daily_clip": 216.7
   }
- ]
+ ],
+ "api_gmi": {
+  "source": "GMI Cloud model catalog and cost estimate, list prices before discounts, checked 2026-11-28",
+  "clips": [
+   {
+    "model": "MiniMax-H3",
+    "settings": "2K, 8 s, 16:9",
+    "gmi_model_id": "MiniMax-H3",
+    "list_usd": 1.04,
+    "usd_per_s": 0.13,
+    "local_equiv": "MiniMax H3 2K 8 s on RTX PRO 4500",
+    "local_minutes": 47.6,
+    "local_own_power_usd": 0.048,
+    "local_rent_usd": 0.571,
+    "pro4500_breakeven_clips_vs_api": 3931,
+    "breakeven_days_24x7": 131,
+    "breakeven_days_8h": 393
+   },
+   {
+    "model": "MiniMax-H3",
+    "settings": "768p, 8 s, 16:9",
+    "gmi_model_id": "MiniMax-H3",
+    "list_usd": 0.64,
+    "usd_per_s": 0.08,
+    "local_equiv": "MiniMax H3 768p 8 s on RTX PRO 4500",
+    "local_minutes": 19.5,
+    "local_own_power_usd": 0.019,
+    "local_rent_usd": 0.234,
+    "pro4500_breakeven_clips_vs_api": 6280,
+    "breakeven_days_24x7": 86,
+    "breakeven_days_8h": 262
+   },
+   {
+    "model": "Veo 3.1",
+    "settings": "4K, 8 s, audio",
+    "gmi_model_id": "veo-3.1-generate-001",
+    "list_usd": 4.8,
+    "usd_per_s": 0.6
+   },
+   {
+    "model": "Veo 3.1 Fast",
+    "settings": "4K, 8 s, audio",
+    "gmi_model_id": "veo-3.1-fast-generate-001",
+    "list_usd": 2.8,
+    "usd_per_s": 0.35
+   },
+   {
+    "model": "Wan 2.7 i2v",
+    "settings": "720p, 5 s",
+    "gmi_model_id": "wan2.7-i2v",
+    "list_usd": 0.5,
+    "usd_per_s": 0.1
+   },
+   {
+    "model": "LTX-2 Pro t2v",
+    "settings": "listed from $0.06/s, not available on 2026-11-28",
+    "gmi_model_id": "ltx-2-pro-text-to-video",
+    "list_usd": null,
+    "usd_per_s": 0.06
+   }
+  ]
+ },
+ "sources": {
+  "rented_gpus": "RunPod (RTX PRO 6000, RTX 5090, RTX PRO 4500, RTX A6000, RTX PRO 4000)",
+  "b200": "Modal (separate app, other prompts, speed reference only)",
+  "api_prices": "GMI Cloud (console.gmicloud.ai) list prices"
+ }
 }
