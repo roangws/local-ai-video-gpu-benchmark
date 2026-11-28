@@ -109,13 +109,13 @@ const GPU_ORDER = ["RTX PRO 6000","RTX 5090","RTX PRO 4500","RTX A6000","RTX PRO
 const short = g => GPU_ORDER.find(x => g.startsWith(x)) || g;
 const RAW = "https://raw.githubusercontent.com/roangws/local-ai-video-gpu-benchmark/main/";
 let clips=[], results=[], promptText={};
-const state={test:"rogerio", model:"all", gpu:"all"};
+const state={test:"rogerio", model:"ltx", gpu:"all"};
 
 function chips(id, key, opts){
   const el=document.getElementById(id); el.querySelectorAll("button").forEach(b=>b.remove());
   opts.forEach(([v,label])=>{const b=document.createElement("button");b.className="chip";b.textContent=label;
     b.setAttribute("aria-pressed", String(state[key]===v));
-    b.onclick=()=>{state[key]=v; if(key==="test"){state.model="all";} render();}; el.appendChild(b);});
+    b.onclick=()=>{state[key]=v; if(key==="test"){state.model="ltx";} render();}; el.appendChild(b);});
 }
 function minutesFor(c){
   const r=results.find(r=>r.test===c.test && r.gpu===c.gpu && r.settings===c.settings && r.ok);
@@ -134,7 +134,7 @@ function render(){
   const para=document.createElement("p"); para.textContent=promptText[state.test]||"Loading prompt…";
   t.append(h,para); box.appendChild(t); if(!p.img) box.style.gridTemplateColumns="1fr"; pb.appendChild(box);
   const list=inTest.filter(c=>(state.model==="all"||c.model===state.model)&&(state.gpu==="all"||c.gpu.startsWith(state.gpu)))
-    .sort((a,b)=>a.model.localeCompare(b.model)||GPU_ORDER.indexOf(short(a.gpu))-GPU_ORDER.indexOf(short(b.gpu)));
+    .sort((a,b)=>(a.height>a.width)-(b.height>b.width)||a.model.localeCompare(b.model)||GPU_ORDER.indexOf(short(a.gpu))-GPU_ORDER.indexOf(short(b.gpu)));
   const grid=document.getElementById("grid"); grid.innerHTML="";
   list.forEach(c=>{
     const card=document.createElement("article"); card.className="card"+(c.height>c.width?" v":"")+(PICKS.has(c.id)?" pick":"");
